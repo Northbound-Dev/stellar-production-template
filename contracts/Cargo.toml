@@ -8,5 +8,18 @@ repository = "https://github.com/Northbound-Dev/stellar-production-template"
 keywords = ["stellar", "soroban", "smart-contract"]
 categories = ["blockchain", "cryptography"]
 
+[lib]
+crate-type = ["cdylib", "rlib"]
+
 [dependencies]
+soroban-sdk = "29.0.0"
+
+[dev-dependencies]
 soroban-sdk = { version = "29.0.0", features = ["testutils"] }
+
+[profile.release]
+opt-level = "z"
+panic = "abort"
+overflow-checks = true
+lto = true
+codegen-units = 1

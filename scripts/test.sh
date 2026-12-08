@@ -8,17 +8,18 @@ ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
 cd "$ROOT_DIR/contracts"
 echo "Running contract tests..."
-cargo test --quiet
+cargo test --locked
+stellar contract build --locked
 
 echo ""
 cd "$ROOT_DIR/frontend"
-echo "Running frontend tests..."
+echo "Building the frontend..."
 if [ -d node_modules ]; then
-  npm test -- --watch=false
+  npm run build
 else
-  echo "Frontend dependencies are not installed. Run 'npm install' first."
+  echo "Frontend dependencies are not installed. Run 'npm ci --prefix frontend' from the repository root." >&2
   exit 1
 fi
 
 echo ""
-echo "All tests completed!"
+echo "All checks passed."

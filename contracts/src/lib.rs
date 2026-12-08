@@ -1,4 +1,6 @@
-use soroban_sdk::{contract, contractimpl, Symbol, Env, Address, String, symbol_short};
+#![no_std]
+
+use soroban_sdk::{contract, contractimpl, symbol_short, Address, Bytes, Env, String, Symbol};
 
 const ADMIN: Symbol = symbol_short!("ADMIN");
 
@@ -7,21 +9,21 @@ pub struct StellarContract;
 
 #[contractimpl]
 impl StellarContract {
-    pub fn initialize(env: Env, admin: Address) -> Result<(), String> {
+    pub fn __constructor(env: Env, admin: Address) {
         env.storage().instance().set(&ADMIN, &admin);
-        Ok(())
     }
 
-    pub fn admin(env: Env) -> Result<Address, String> {
-        env.storage().instance().get(&ADMIN).ok_or_else(|| String::from_str(&env, "admin not set"))
+    pub fn admin(env: Env) -> Address {
+        env.storage().instance().get(&ADMIN).unwrap()
     }
 
     pub fn hello(env: Env, to: String) -> String {
-        let mut message = String::from_str(&env, "Hello, ");
-        message.push_str(&to);
-        message.push_str("!");
-        message
+        let mut message = Bytes::from_slice(&env, b"Hello, ");
+        message.append(&to.to_bytes());
+        message.push_back(b'!');
+        message.to_string()
     }
 }
 
+#[cfg(test)]
 mod test;

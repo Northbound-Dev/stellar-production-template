@@ -1,3 +1,4 @@
+import React from 'react';
 import './App.css';
 
 const sections = [
@@ -86,8 +87,8 @@ function App() {
             <h3>Clear separation of concerns</h3>
             <ul>
               <li>Rust and Soroban contracts for blockchain logic</li>
-              <li>React UI for wallet interaction and workflow UX</li>
-              <li>Operational scripts for local, testnet, and mainnet flows</li>
+              <li>React landing page ready to extend with your app</li>
+              <li>Build and deployment scripts for the Soroban contract</li>
             </ul>
           </article>
 
@@ -105,8 +106,8 @@ function App() {
             <p className="eyebrow">Deployment</p>
             <h3>Operational readiness</h3>
             <ul>
-              <li>Network-aware environment variables</li>
-              <li>Automated CI checks for code and tests</li>
+              <li>Stellar CLI identities and named networks</li>
+              <li>Automated contract tests, Wasm compilation, and frontend builds</li>
               <li>Documented deployment and verification flow</li>
             </ul>
           </article>

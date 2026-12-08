@@ -1,18 +1,16 @@
 # Roadmap
 
-## Current focus
+## Available now
 
-- harden the Soroban starter contract patterns
-- improve project onboarding and documentation clarity
-- provide safer and more transparent deployment guidance
-- establish maintainable contributor workflows
+- Set the administrator when the Soroban contract is deployed.
+- Validate the locked frontend build, contract tests, and release Wasm in CI.
+- Deploy to Testnet using a named Stellar CLI identity and verify both read-only calls.
 
 ## Near-term goals
 
-- add reusable contract examples beyond the hello-world baseline
-- improve frontend integration with wallet and contract calls
-- add end-to-end validation guidance for testnet workflows
-- tighten CI validation and audit checks
+- [Add a frontend example that simulates the greeting using Stellar RPC](https://github.com/Northbound-Dev/stellar-production-template/issues/13).
+- [Add an admin-authorized counter example with tests for access control and storage](https://github.com/Northbound-Dev/stellar-production-template/issues/14).
+- Add an opt-in Testnet smoke workflow with deployment verification.
 
 ## Long-term goals
 

@@ -1,5 +1,5 @@
 # Dependencies
-/node_modules
+node_modules/
 /.pnp
 .pnp.js
 
@@ -17,8 +17,8 @@ yarn-error.log*
 pnpm-debug.log*
 
 # Rust
-/target
- Cargo.lock
+target/
+/contracts/test_snapshots/
 
 # Editors
 .vscode/
@@ -32,7 +32,7 @@ pnpm-debug.log*
 Thumbs.db
 
 # Build outputs
-/dist
+dist/
 /build
 /coverage
 

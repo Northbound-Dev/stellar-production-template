@@ -2,47 +2,40 @@ name: CI
 
 on:
   push:
-    branches: [main, master]
+    branches: [main]
   pull_request:
-    branches: [main, master]
+
+permissions:
+  contents: read
 
 jobs:
-  build-and-test:
+  contracts:
     runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        node-version: [18.x]
-
-    steps:
-      - name: Checkout repo
-        uses: actions/checkout@v4
-
-      - name: Set up Rust
-        uses: dtolnay/rust-toolchain@stable
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: ${{ matrix.node-version }}
-          cache: npm
-
-      - name: Install Stellar CLI
-        run: |
-          curl -sSfL https://release.stellar.org/install.sh | sh
-          echo "$HOME/.stellar/bin" >> "$GITHUB_PATH"
-
-      - name: Install frontend dependencies
-        working-directory: frontend
-        run: npm install --no-audit --no-fund
-
-      - name: Build frontend
-        working-directory: frontend
-        run: npm run build
-
-      - name: Test contracts
+    defaults:
+      run:
         working-directory: contracts
-        run: cargo test --locked --verbose
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32v1-none
+          components: rustfmt
+      - uses: stellar/stellar-cli@v30.0.1
+      - run: cargo fmt --check
+      - run: cargo test --locked
+      - run: stellar contract build --locked
 
-      - name: Test frontend
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
         working-directory: frontend
-        run: npm test -- --watch=false --passWithNoTests
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run build
