@@ -20,7 +20,7 @@ jobs:
         with:
           targets: wasm32v1-none
           components: rustfmt
-      - uses: stellar/stellar-cli@v30.0.1
+      - uses: stellar/stellar-cli@v30.1.0
       - run: cargo fmt --check
       - run: cargo test --locked
       - run: stellar contract build --locked
